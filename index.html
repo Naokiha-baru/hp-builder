@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- レスポンシブ対応: スマホでも正しく表示させるための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="株式会社サンプルコーポレーション - デジタルマーケティングで企業の成長を支援します">
+  <title>株式会社サンプルコーポレーション</title>
+  <!-- 外部CSSファイルの読み込み -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== ヘッダー ========== -->
+  <!-- header: ページ上部の共通パーツ（ロゴ・ナビゲーション） -->
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">
+        <a href="index.html">Sample Corp.</a>
+      </h1>
+      <!-- nav: ナビゲーション（メニュー）を囲むタグ -->
+      <nav class="nav">
+        <!-- ハンバーガーメニュー（スマホ用） -->
+        <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="index.html" class="active">ホーム</a></li>
+          <li><a href="about.html">会社概要</a></li>
+          <li><a href="service.html">事業内容</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== メインビジュアル（ヒーローセクション） ========== -->
+  <!-- section: ページ内の意味あるまとまり -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-sub">Digital Marketing Partner</p>
+      <h2 class="hero-title">デジタルの力で、<br>ビジネスを次のステージへ</h2>
+      <p class="hero-desc">データドリブンなマーケティング戦略で<br>お客様の成長を支援します</p>
+      <a href="contact.html" class="btn btn-primary">お問い合わせ</a>
+    </div>
+  </section>
+
+  <!-- ========== メインコンテンツ ========== -->
+  <main>
+
+    <!-- 特徴セクション -->
+    <section class="section features">
+      <div class="container">
+        <h2 class="section-title">私たちの強み</h2>
+        <p class="section-subtitle">3つの強みでお客様のビジネスを支えます</p>
+        <!-- カードを横並びにするためのflexコンテナ -->
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3 class="card-title">データ分析</h3>
+            <p class="card-text">膨大なデータから有益なインサイトを抽出し、効果的なマーケティング施策を立案します。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3 class="card-title">戦略立案</h3>
+            <p class="card-text">お客様のビジネス目標に合わせた、最適なデジタルマーケティング戦略をご提案します。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3 class="card-title">実行支援</h3>
+            <p class="card-text">戦略の実行から効果測定まで、一気通貫でサポート。PDCAサイクルを高速で回します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 実績セクション -->
+    <section class="section results">
+      <div class="container">
+        <h2 class="section-title">実績</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">支援企業数</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">顧客満足度</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">150%</span>
+            <span class="stat-label">平均売上向上率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTAセクション -->
+    <section class="section cta-section">
+      <div class="container">
+        <h2 class="cta-title">まずはお気軽にご相談ください</h2>
+        <p class="cta-text">貴社のビジネス課題に合わせた最適なプランをご提案いたします。</p>
+        <a href="contact.html" class="btn btn-primary btn-large">無料相談はこちら</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== フッター ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Sample Corp.</h3>
+          <p>〒100-0001<br>東京都千代田区千代田1-1<br>サンプルビル5F</p>
+        </div>
+        <div class="footer-col">
+          <h3>メニュー</h3>
+          <ul>
+            <li><a href="index.html">ホーム</a></li>
+            <li><a href="about.html">会社概要</a></li>
+            <li><a href="service.html">事業内容</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>お問い合わせ</h3>
+          <p>TEL: 03-1234-5678<br>Mail: info@sample-corp.co.jp</p>
+        </div>
+      </div>
+      <p class="copyright">&copy; 2026 Sample Corp. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

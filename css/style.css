@@ -1,0 +1,699 @@
+/* ========================================
+   CSS基本構造ガイド
+   ========================================
+
+   【CSSの読み方】
+   セレクタ { プロパティ: 値; }
+
+   例: .header { background: #fff; }
+   → class="header" を持つ要素の背景色を白にする
+
+   【よく使うプロパティ】
+   - margin: 外側の余白
+   - padding: 内側の余白
+   - color: 文字色
+   - background: 背景色
+   - font-size: 文字サイズ
+   - display: flex → 横並びレイアウト
+   - position: 要素の位置指定
+
+   【単位】
+   - px: ピクセル（固定値）
+   - rem: ルート要素のフォントサイズ基準（レスポンシブ向き）
+   - %: 親要素に対する割合
+   - vw/vh: 画面幅/高さに対する割合
+   ======================================== */
+
+/* ---------- リセット・ベース ---------- */
+/* ブラウザごとのデフォルトスタイルの差を無くす */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding/borderを幅に含める */
+}
+
+html {
+  scroll-behavior: smooth; /* スムーズスクロール */
+}
+
+body {
+  font-family: "Helvetica Neue", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 16px;
+  line-height: 1.8; /* 行間: 文字サイズの1.8倍 */
+  color: #333;
+  background: #fff;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none; /* 下線を消す */
+}
+
+a:hover {
+  opacity: 0.7; /* ホバー時に少し透明に */
+}
+
+ul {
+  list-style: none; /* リストの黒丸を消す */
+}
+
+img {
+  max-width: 100%; /* 画像が親要素からはみ出さない */
+  height: auto;
+}
+
+/* ---------- 共通レイアウト ---------- */
+/* container: コンテンツの最大幅を制限し中央寄せ */
+.container {
+  max-width: 1100px;
+  margin: 0 auto; /* 左右auto = 中央寄せ */
+  padding: 0 20px;
+}
+
+/* section: 各セクションの上下余白 */
+.section {
+  padding: 80px 0;
+}
+
+.section-gray {
+  background: #f8f9fa;
+}
+
+/* ---------- ヘッダー ---------- */
+.header {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky; /* スクロールしても上部に固定 */
+  top: 0;
+  z-index: 100; /* 他の要素より手前に表示 */
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex; /* 横並びにする */
+  justify-content: space-between; /* 両端に配置 */
+  align-items: center; /* 縦方向中央揃え */
+  height: 70px;
+}
+
+.logo a {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 0.02em;
+}
+
+/* ナビゲーション */
+.nav-list {
+  display: flex;
+  gap: 32px; /* 項目間のスペース */
+}
+
+.nav-list a {
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s; /* アニメーション: 0.3秒かけて変化 */
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  opacity: 1;
+}
+
+/* ハンバーガーメニュー（デフォルト非表示） */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #333;
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* ---------- ヒーローセクション ---------- */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  opacity: 1;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-outline:hover {
+  background: #2563eb;
+  color: #fff;
+  opacity: 1;
+}
+
+.btn-large {
+  padding: 18px 56px;
+  font-size: 1.1rem;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- セクションタイトル ---------- */
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  color: #1a1a2e;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 48px;
+}
+
+/* ---------- カードグリッド ---------- */
+/* display: grid → 格子状レイアウト */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3列均等 */
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 40px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px); /* ホバーで少し浮く */
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #1a1a2e;
+}
+
+.card-text {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ---------- 実績（数字セクション） ---------- */
+.results {
+  background: #f8f9fa;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  color: #666;
+  font-size: 1rem;
+}
+
+/* ---------- CTAセクション ---------- */
+.cta-section {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.cta-title {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+
+.cta-text {
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+/* ---------- ページヘッダー（下層ページ用） ---------- */
+.page-header {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  color: #fff;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-breadcrumb {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.page-breadcrumb a {
+  color: #fff;
+  opacity: 0.8;
+}
+
+/* ---------- 会社概要: テーブル ---------- */
+.info-table {
+  width: 100%;
+  border-collapse: collapse; /* セル間の隙間を無くす */
+  margin-top: 32px;
+}
+
+.info-table th,
+.info-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: top;
+}
+
+.info-table th {
+  width: 200px;
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* ---------- 代表メッセージ ---------- */
+.message-box {
+  max-width: 700px;
+  margin: 32px auto 0;
+}
+
+.message-content p {
+  margin-bottom: 16px;
+  line-height: 2;
+}
+
+.message-name {
+  text-align: right;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-top: 24px;
+}
+
+/* ---------- 沿革タイムライン ---------- */
+.timeline {
+  max-width: 700px;
+  margin: 32px auto 0;
+  border-left: 3px solid #2563eb;
+  padding-left: 30px;
+}
+
+.timeline-item {
+  margin-bottom: 32px;
+  position: relative; /* 子要素のabsolute基準 */
+}
+
+/* 丸い装飾 */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -39px; /* border-left(3px) + padding-left(30px) + 半径(6px) */
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.timeline-year {
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+.timeline-text {
+  color: #555;
+}
+
+/* ---------- 事業内容: サービスブロック ---------- */
+.service-block {
+  padding: 40px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.service-block:last-child {
+  border-bottom: none;
+}
+
+.service-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2563eb;
+  opacity: 0.3;
+}
+
+.service-name {
+  font-size: 1.4rem;
+  color: #1a1a2e;
+  margin: 8px 0 16px;
+}
+
+.service-features {
+  margin-top: 16px;
+  padding-left: 20px;
+}
+
+.service-features li {
+  list-style: disc; /* 黒丸を表示 */
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* ---------- 料金カード ---------- */
+.price-card {
+  position: relative;
+  text-align: center;
+}
+
+.price-card.popular {
+  border: 2px solid #2563eb;
+  transform: scale(1.05); /* 少し大きく */
+}
+
+.price-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2563eb;
+  color: #fff;
+  padding: 4px 20px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price-name {
+  font-size: 1.2rem;
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+.price-amount {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.price-amount strong {
+  font-size: 1.8rem;
+  color: #1a1a2e;
+}
+
+.price-features {
+  text-align: left;
+  margin-bottom: 24px;
+  padding-left: 20px;
+}
+
+.price-features li {
+  list-style: disc;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+/* ---------- お問い合わせフォーム ---------- */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: start;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #1a1a2e;
+}
+
+.required {
+  color: #e74c3c;
+  font-size: 0.8rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400 !important;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: auto;
+}
+
+.contact-info-area {
+  margin-top: 40px;
+}
+
+.contact-info-box {
+  background: #f8f9fa;
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.contact-info-box h3 {
+  font-size: 1rem;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.contact-phone {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* ---------- フッター ---------- */
+.footer {
+  background: #1a1a2e;
+  color: #ccc;
+  padding: 60px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.footer-col a {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.footer-col li {
+  margin-bottom: 8px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+}
+
+/* ========================================
+   レスポンシブデザイン
+   ========================================
+   @media: 画面幅に応じてスタイルを変える
+   768px以下 = タブレット・スマホ
+   ======================================== */
+
+@media (max-width: 768px) {
+  /* ハンバーガーメニュー表示 */
+  .hamburger {
+    display: block;
+  }
+
+  .nav-list {
+    display: none; /* デフォルトで非表示 */
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    gap: 0;
+  }
+
+  .nav-list.open {
+    display: flex; /* JSで.openを付けて表示 */
+  }
+
+  .nav-list li {
+    border-bottom: 1px solid #eee;
+  }
+
+  .nav-list a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: none;
+  }
+
+  /* ヒーロー */
+  .hero {
+    padding: 80px 20px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  /* グリッド: 1列に */
+  .card-grid,
+  .stats-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 料金カードの拡大を解除 */
+  .price-card.popular {
+    transform: none;
+  }
+
+  /* お問い合わせ: 1列に */
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* テーブル: 縦積み */
+  .info-table th,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-table th {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+}
